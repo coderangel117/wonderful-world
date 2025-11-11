@@ -21,16 +21,12 @@ export class Master {
 
   public install(): void {
     this._nextPhase(GamePhase.WAITING, GamePhase.INSTALLING);
-    this._logger.log('Installing the game...');
-  }
-
-  public prepare(): void {
-    this._nextPhase(GamePhase.INSTALLING, GamePhase.PREPARING);
-    this._logger.log('Preparing the game...');
+    this._logger.log('Installing the board...');
   }
 
   public run(): void {
-    this._nextPhase(GamePhase.PREPARING, GamePhase.RUNNING);
+    this._nextPhase(GamePhase.INSTALLING, GamePhase.RUNNING);
     this._logger.log('Running the game...');
+    this._game.run();
   }
 }
